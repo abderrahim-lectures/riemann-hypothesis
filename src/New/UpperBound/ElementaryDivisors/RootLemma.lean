@@ -305,7 +305,6 @@ lemma cast_card_pos [NeZero N] : (0 : ℝ) < D.card :=
 @[simp] lemma varY_inj {t : ZMod N} : D.varY s = D.varY t ↔ s = t :=
   ⟨congrArg Prod.snd, congrArg D.varY⟩
 
-@[simp] lemma swapVar_snd : (D.swapVar z).2 = z.2 := rfl
 
 /-- Swapping the two root variables is an involution. -/
 @[simp] lemma swapVar_swapVar : D.swapVar (D.swapVar z) = z :=

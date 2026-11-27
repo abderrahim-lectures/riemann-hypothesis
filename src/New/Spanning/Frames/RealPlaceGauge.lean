@@ -580,7 +580,7 @@ instance : hF.complexData.groupMeasure.IsHaarMeasure := by
   simp [hF.haarRatio_ne_zero_and_groupMeasure_eq_smul, IsHaarMeasure.smul]
 
 attribute [local simp ←] ofReal_pow ofReal_mul ofReal_coe_nnreal dotProduct_mulVec
-attribute [local simp] inclMatrix star_mulVec Size.vecsOfSize MeasureTheory.volume_pi_closedBall
+attribute [local simp] inclMatrix star_mulVec Size.vecsOfSize
   pi_norm_le_iff_of_nonneg
 
 open Fock Set ComplexOrder ProbabilityTheory Complex EuclideanSpace Size
