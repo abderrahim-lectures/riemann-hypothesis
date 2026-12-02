@@ -115,15 +115,6 @@ lemma TestFunction.integrable_prodMk_left [MeasurableSpace Y] [OpensMeasurableSp
     (isLocallyConstant Ψ).comp_continuous (.prodMk_left z),
     HasCompactSupport.comp_prodMk_left (hasCompactSupport Ψ) z, subset_univ _⟩ μ
 
-variable [T2Space Y] [T2Space Z]
-
-/-- The characteristic function of a compact open set. -/
-noncomputable def TestFunction.setIndicator {V : Set Y} (hV_open : IsOpen V)
-    (hV_compact : IsCompact V) : TestFunction Y :=
-  ⟨V.indicator 1,
-    (LocallyConstant.indicator 1 ⟨hV_compact.isClosed, hV_open⟩).isLocallyConstant,
-    HasCompactSupport.intro hV_compact fun _ hy ↦ indicator_of_notMem hy _, subset_univ _⟩
-
 end Space
 
 /-- A test function on a closed subset `C` of a locally compact Hausdorff non-archimedean group is
