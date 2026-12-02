@@ -173,6 +173,10 @@ lemma beta_le_m (h_size : HasDeepLevelSizes D n A L N β m) :
   have hA : N < A := h_size.exponent_lt
   exact (le_self_pow₀ one_le (by lia)).trans h_size.pow_le
 
+/-- The size conditions for the deep level give `16 ≤ m`, since `16 ≤ β ≤ m`. -/
+lemma sixteen_le_m (h_size : HasDeepLevelSizes D n A L N β m) : 16 ≤ m :=
+  h_size.sixteen_le.trans h_size.beta_le_m
+
 /-- The comparison of constants behind `integral_typeKernelMajorant_le`. Of the size conditions for
 the deep level it uses `8 (card n + 1)² < A`, `N < A`, `2000 (card n + L + 1)⁶ ≤ β` and
 `β ^ (20 A (D.f + 1)) ≤ m`. The left side is the `D.f`-th power of the bound for the local
@@ -205,7 +209,7 @@ lemma sq_le_pow_mul_firstMinimum (h_size : HasDeepLevelSizes D n A L N β m)
     (h_large : (m⁻¹ ^ 2 / (D.M * cuspConst D.E n D.cyclotomicConductor ^ 2)) ^ card n ≤
       V.firstMinimum) :
     m ^ 2 ≤ m ^ (3 * card n + 2) * V.firstMinimum := by
-  have m_ge : 16 ≤ m := h_size.sixteen_le.trans h_size.beta_le_m
+  have m_ge : 16 ≤ m := h_size.sixteen_le_m
   have const_le : D.M * cuspConst D.E n D.cyclotomicConductor ^ 2 ≤ m :=
     h_size.cuspConst_sq_le.trans h_size.beta_le_m
   have const_pos : 0 < D.M * cuspConst D.E n D.cyclotomicConductor ^ 2 := by
@@ -268,7 +272,7 @@ lemma norm_typeKernel_inv_mul_sub_le {l : NumberField.InfinitePlace D.E → HCPa
     ‖typeKernel l s (u⁻¹ * z) - typeKernel l s z‖ ≤
       (typeKernelMajorant l A (u⁻¹ * z) + typeKernelMajorant l A z) * (β / m) := by
   have hβ₁₆ : 16 ≤ β := h_size.sixteen_le
-  have m_ge : 16 ≤ m := hβ₁₆.trans h_size.beta_le_m
+  have m_ge : 16 ≤ m := h_size.sixteen_le_m
   let deg : ℝ := ∏ w, (l w).formalDegree
   let ψ (g : GInf D.E s) : ℂ := ∏ w, conj ((l w).dsCoeff (g w))
   let decay (g : GInf D.E s) : ℝ := ∏ w, (2 / ‖(g w : Matrix n n ℂ)‖) ^ (2 * A)
@@ -320,7 +324,7 @@ lemma norm_le_half_of_firstMinimum_lt {l : NumberField.InfinitePlace D.E → HCP
   -- By cuspidality (`IsForm.norm_le_of_firstMinimum_lt`) it is enough to bound
   -- `‖y (x * (u, 1)) - y x‖` by `S / 2` for real points `u` within `m⁻¹ ^ 2` of `1`.
   have hβ₁₆ : 16 ≤ β := h_size.sixteen_le
-  have m_ge : 16 ≤ m := hβ₁₆.trans h_size.beta_le_m
+  have m_ge : 16 ≤ m := h_size.sixteen_le_m
   have S_nonneg : 0 ≤ S := (norm_nonneg (y x)).trans (hS x)
   have cusp : IsCuspKernel (4 * A) (typeKernel l s) := isCuspKernel_typeKernel h_gap
   let major : GInf D.E s → ℝ := typeKernelMajorant l A
@@ -421,7 +425,7 @@ lemma norm_realConv_translatedCoeff_le
       sliceConst A α ω * S * (10 / m) := by
   -- The period of the Poincaré series of the coefficient against `y` is `0` by `h_orth`, so its
   -- identity term is as small as the error in `norm_poincare_period_sub_le`.
-  have m_ge : 16 ≤ m := h_size.sixteen_le.trans h_size.beta_le_m
+  have m_ge : 16 ≤ m := h_size.sixteen_le_m
   let vol : ℝ := volume.real (principalLevel n D.gridLevelGen : Set (Gf D.E n))
   let slice (r : GInf D.E s) : ℂ := translatedCoeff l' α ω (inl s 1 ∘ r)
   have key : Integrable slice ∧
@@ -575,7 +579,7 @@ lemma norm_le_half_of_le_firstMinimum {l : NumberField.InfinitePlace D.E → HCP
   -- The result is `η * y x`, where `η` is the product of the local pairings of `h_pair`.
   set v : ℝ := volume.real {r : USign s | ‖(r : Matrix n n ℂ) - 1‖ ≤ 1}
   have hβ₁₆ : 16 ≤ β := h_size.sixteen_le
-  have m_ge : 16 ≤ m := hβ₁₆.trans h_size.beta_le_m
+  have m_ge : 16 ≤ m := h_size.sixteen_le_m
   have S_nonneg : 0 ≤ S := (norm_nonneg (y x)).trans (hS x)
   have v_pos : 0 < v := ENNReal.toReal_pos (measure_sublevel_ne_zero volume (by simp))
     (measure_ball_ne_top_of_isProperMap volume .monoidHom_id 1)
