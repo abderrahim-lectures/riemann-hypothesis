@@ -7,6 +7,7 @@ import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
 public import Lib.Adelic.Unitary.Defs
 public import Lib.General.LinearAlgebra.IntegralLattices
 public import Lib.Adelic.Witt.WittTheorem -- shake: keep (needed public by an exposed definition)
+public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Equivalence
 
 /-!
 # Components of unitary adelic points at places; sums and moves of hermitian spaces
@@ -431,9 +432,9 @@ lemma signMatrix_neg (s : n → ℤˣ) : signMatrix (-s) = -signMatrix (n := n) 
 variable [Fintype m] [Fintype n] [StarRing R] (e : m ≃ n) {J : Matrix m m R}
 
 /-- For a bijection e of index sets, the isomorphism GL_m(R) ≅ GL_n(R) relabelling rows and
-columns along e. -/
+columns along e; this is Tau Ceti's `Equiv.reindexGL`. -/
 @[simps! apply_val]
-def reindexGL : GL m R ≃* GL n R := Units.mapEquiv (reindexRingEquiv R e).toMulEquiv
+def reindexGL : GL m R ≃* GL n R := Equiv.reindexGL e R
 
 /-- The block embedding `U J × U J' → U J''`, `(g, h) ↦ diag(g, h)`, where `J''` is the block
 diagonal sum of `J` and `J'`. -/
