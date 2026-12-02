@@ -488,7 +488,7 @@ def periodicSeq : Subalgebra R (ℕ → R) where
 /-- The shift of periodic sequences, `(γ f) k = f (k + 1)`. -/
 @[local simp]
 def periodicSeq.shift : periodicSeq R →ₐ[OFlat] periodicSeq R where
-  toFun f := ⟨f.val ∘ Nat.succ, f.property.mono (by grind [Periodic])⟩
+  toFun f := ⟨f.val ∘ Nat.succ, f.property.mono fun _ h ↦ h.add_const 1⟩
   map_one' := by aesop
   map_mul' := by aesop
   map_zero' := by aesop
