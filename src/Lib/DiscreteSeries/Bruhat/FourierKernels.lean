@@ -221,7 +221,8 @@ def blockChart {η : Type} (e : (η ⊕ ι) ⊕ B ≃ κ) (p : ((η → A) × (�
 
 omit [CommRing A] [StarRing A] [TopologicalSpace A] [MeasureSpace A] P [Fintype κ] [Fintype ι]
   in
-/-- A vector lies in the box of R exactly when its three parts do. -/
+/-- The preimage under `blockChart e` of the box `coordinateBox κ R` is the product of the
+boxes of the `η`-, the `ι`- and the `B`-part. -/
 lemma preimage_blockChart_coordinateBox {η : Type} (e : (η ⊕ ι) ⊕ B ≃ κ) (R : Set A) :
     blockChart e ⁻¹' coordinateBox κ R =
       (coordinateBox η R ×ˢ coordinateBox ι R) ×ˢ coordinateBox B R := by
