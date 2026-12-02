@@ -163,7 +163,7 @@ lemma thetaEval_eq_iff (h : HasThetaCoords Λ (atGeneric s) L B χ θ) (r : L.H0
   -- the chart does not matter: `θ z i * r i = θ z j * r j` if `θ z i` and `θ z j` are not zero
   constructor
   · rintro rfl i z hi
-    simp [thetaEval, (LineBundle.H0.isSection_val r).right i (thetaChart h z),
+    simp [thetaEval, (isSection_val r).right i (thetaChart h z),
       h.hasFieldCoords .., field, apply_thetaChart_ne_zero h, hi]
   · -- at each `z` the value of `thetaEval h r` is read in the chart `thetaChart h z`
     intro h_val
@@ -485,7 +485,7 @@ lemma exists_section_of_hasThetaCoords (π : A' ⟶ A) [IsAdditive π] {f : V �
       simp [T, h_lift, ← comp_left, comp_add, add_comp]
     let Q := M.mul (N.pull π.left)
     obtain ⟨⟨b, b₁, b', i'⟩, hb⟩ := (M.mul ((M.pull T).mul (Q.pull ν))).exists_landsIn (ζ ≫ p)
-    have hr_reg (j : κ) := (LineBundle.H0.isSection_val (r j : N.H0 O)).left
+    have hr_reg (j : κ) := (isSection_val (r j : N.H0 O)).left
     have hw_unit (x) := hw.isUnit_apply x (.of K)
     obtain ⟨h_lin, h_ah, h_mem, h_lifts⟩ := hf
     have hM_reg (i j : κ) : (M.transition i j).IsRegularOn (M.opens i) :=
@@ -519,7 +519,7 @@ lemma exists_section_of_hasThetaCoords (π : A' ⟶ A) [IsAdditive π] {f : V �
   -- The `r j` give a map `W` to projective space that pulls the hyperplane class back to `N`.
   obtain ⟨W, hW_cls, hW⟩ :=
     exists_picClass_eq_pull_hyperplane (p ≫ π.left)
-      (fun j ↦ LineBundle.H0.isSection_val (r j : N.H0 O)) h_nonzero
+      (fun j ↦ isSection_val (r j : N.H0 O)) h_nonzero
   have h_lifts (z : V) :
       ((ProjSpace.hyperplaneBundle κ).pull W).IsHomogeneousCoords (atGeneric u.expMap z) (f z) := by
     obtain ⟨i, hi⟩ := (h.hasFieldCoords z).exists_ne_zero
