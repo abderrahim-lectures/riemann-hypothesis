@@ -323,40 +323,6 @@ lemma det_eq_pow_mul_of_unit_block {Λ I J : Type*} [CommRing Λ] [Fintype I] [D
     · exact h₃ i j
   rw [h, det_fromBlocks_zero₂₁, det_one, one_mul, det_smul]
 
-/-- Let `R` be a `Λ`-algebra with characters `χ e : R →ₐ[Λ] Λ`, and let `π e` have `χ e (π e) = μ e`
-and `χ e' (π e) = 0` for `e' ≠ e`. Let `N` be a module of relations among generators indexed by
-`ι₀ ⊕ ι`. Suppose that the generators in `ι` suffice modulo the kernel of each `χ e`: for each `e`
-and `i : ι₀` some `w ∈ N` is, under `χ e`, the unit vector `i` on `ι₀`. Let each row of `B e` be
-`χ e` of the `ι`-part of some `w ∈ N` whose `ι₀`-part `χ e` kills. Then there is a square matrix `M`
-with rows in `N` such that `det (χ e M) = μ e ^ #ι det (B e)` for all `e`. -/
-lemma exists_rows_det_eq_pow_mul_det {Λ R E ι₀ ι : Type} [CommRing Λ] [Ring R] [Algebra Λ R]
-    [Fintype E] [DecidableEq E] [Fintype ι₀] [DecidableEq ι₀] [Fintype ι] [DecidableEq ι]
-    (χ : E → R →ₐ[Λ] Λ) {π : E → R} {μ : E → Λ}
-    (hπ : ∀ e e' : E, χ e' (π e) = if e' = e then μ e else 0) (N : Submodule R (ι₀ ⊕ ι → R))
-    (h_gen : ∀ (e : E) (i : ι₀), ∃ w ∈ N, ∀ j : ι₀, χ e (w (.inl j)) = if j = i then 1 else 0)
-    (B : E → Matrix ι ι Λ)
-    (hB : ∀ (e : E) (l : ι), ∃ w ∈ N,
-      (∀ j : ι₀, χ e (w (.inl j)) = 0) ∧ ∀ i : ι, χ e (w (.inr i)) = B e l i) :
-    ∃ M : Matrix (ι₀ ⊕ ι) (ι₀ ⊕ ι) R,
-      (∀ k : ι₀ ⊕ ι, M k ∈ N) ∧
-      ∀ e : E, (M.map (χ e)).det = μ e ^ Fintype.card ι * (B e).det := by
-  -- The rows of `ι₀`: one relation that is the unit vector on every character at once
-  -- (`exists_common_unit_row`). The rows of `ι`: `∑ e π e w e l` with `w e l` from `hB`, which is
-  -- `μ e` times row `l` of `B e` on `χ e`, and zero on `ι₀`.
-  choose w hw hw_zero hw_eq using hB
-  choose v hv hv_eq using fun i : ι₀ ↦ exists_common_unit_row χ N Sum.inl h_gen i
-  let M : Matrix (ι₀ ⊕ ι) (ι₀ ⊕ ι) R := Sum.elim v fun l ↦ ∑ e', π e' • w e' l
-  refine ⟨M, fun k ↦ ?_, fun e ↦ ?_⟩
-  · rcases k with i | l
-    · exact hv i
-    · exact sum_mem fun e' _ ↦ N.smul_mem _ (hw e' l)
-  -- On `χ e` the matrix is block triangular, with `1` and `μ e • B e` on the diagonal.
-  have last (l : ι) (k : ι₀ ⊕ ι) : χ e (M (.inr l) k) = μ e * χ e (w e l k) := by
-    simp [M, Finset.sum_apply, hπ]
-  apply det_eq_pow_mul_of_unit_block (M.map (χ e)) _ _ (hv_eq · e ·)
-  · exact fun l j ↦ (last l (.inl j)).trans (by rw [hw_zero, mul_zero])
-  · exact fun l j ↦ (last l (.inr j)).trans (by rw [hw_eq])
-
 /-- If each of finitely many `ψ x` kills an element on which all characters `η e` are `1`, then one
 such element is killed by all `ψ x`. -/
 lemma exists_forall_eq_one_and_forall_eq_zero {Λ A B E I : Type*} [CommSemiring Λ] [Semiring A]
