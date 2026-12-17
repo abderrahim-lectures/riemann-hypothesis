@@ -66,10 +66,11 @@ compatibility is due to Caraiani.
 Plan. `Lib.Shimura`: models of signature `(1, n - 1)`, the congruence relation and, for odd `n`,
 eigenvalues of forms with a cuspidal type in cohomology. `Lib.Cohomology`: base change, fixed point
 formula. `Lib.PadicComparison`: cohomology above `ℓ` is crystalline; Hodge classes give jumps.
-`Main.SeedRepresentation` cuts it to rank `n` by `KillingPolynomials`. `Main.OddRank`: all forms by
-`ℓ`-adic limits (`WeightCongruence`, `Pseudocharacter`, `Lib.PadicHodge.Limit`), then fields with
-Weil data by `Main.QuadraticStep` and `BaseChange`. `Main.ThetaLift`, `Main.AllRanks`: two lifts to
-rank `2n + 1`, then cancel characters. `LocalGlobal`: tame base change down to the spherical case.
+`Lib.GaloisRep.Main.SeedRepresentation` cuts it to rank `n` by `KillingPolynomials`.
+`Lib.GaloisRep.Main.OddRank`: all forms by `ℓ`-adic limits (`WeightCongruence`, `Pseudocharacter`,
+`Lib.PadicHodge.Limit`), then fields with Weil data by `Lib.GaloisRep.Main.QuadraticStep` and
+`BaseChange`. `Lib.GaloisRep.Main.ThetaLift`, `Lib.GaloisRep.Main.AllRanks`: two lifts to rank
+`2n + 1`, then cancel characters. `LocalGlobal`: tame base change down to the spherical case.
 
 ## Main definitions and results
 
